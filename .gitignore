@@ -1,0 +1,9 @@
+*.o
+*.a
+*.so
+*.i
+*.s
+hello
+program
+program_static
+program_shared
