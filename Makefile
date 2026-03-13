@@ -1,18 +1,24 @@
-CC= gcc 
+CC = gcc
 CFLAGS = -Wall -O2
-AR = ar 
+SRCS = main.c mymath.c
+OBJS = $(SRCS:.c=.o)
 TARGET = program
 
-all: $(TARGET)
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
 
-libmymath.a: mymath.o 
-	$(AR) rcs $@ $<
-
-mymath.o: mymath.c mymath.h
+%.o: %.c mymath.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(TARGET): main.c libmymath.a
-	$(CC) $(CFLAGS) -o $@ main.c -L. -lmymath 
+
+#program: main.o mymath.o
+#	$(CC) $(CFLAGS) -o program main.o mymath.o
+
+#main.o: main.c mymath.h
+#	$(CC) $(CFLAGS) -c main.c 
+
+#mymath.o: mymath.c mymath.h
+#	$(CC) $(CFLAGS) -c mymath.c 
 
 clean:
-	rm -f *.o *.a $(TARGET)
+	rm -f *.o program
